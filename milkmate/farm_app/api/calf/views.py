@@ -47,6 +47,7 @@ class AddCalf(APIView):
  
 # get all calf record            
 class GetCalfs(APIView):
+    permission_classes=[IsAuthenticated]
     def get(self,request):
         try:
             if not Calf.objects.filter():
@@ -71,6 +72,7 @@ class GetCalfs(APIView):
  
 #get calf by id           
 class GetCalf(APIView):
+    permission_classes=[IsAuthenticated]
     def get(self,id,request):
         
         try:

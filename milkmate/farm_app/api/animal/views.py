@@ -106,9 +106,7 @@ class GetAnimal(APIView):
 ## Update Animal
 
 class UpdateAnimal(APIView):
-
     permission_classes = [IsAuthenticated]
-
     def put(self, request, id):
 
         try:

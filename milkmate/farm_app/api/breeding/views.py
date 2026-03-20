@@ -11,7 +11,6 @@ from .serializers import BreedingSerializer
 class AddBreed(APIView):
 
     permission_classes = [IsAuthenticated]
-
     def post(self, request):
 
         data = request.data
@@ -43,7 +42,6 @@ class AddBreed(APIView):
 class GetBreedings(APIView):
 
     permission_classes = [IsAuthenticated]
-
     def get(self, request):
 
         try:
@@ -73,7 +71,6 @@ class GetBreedings(APIView):
 class GetBreeding(APIView):
 
     permission_classes = [IsAuthenticated]
-
     def get(self, request, id):
 
         try:
@@ -106,7 +103,6 @@ class GetBreeding(APIView):
 class UpdateBreeding(APIView):
 
     permission_classes = [IsAuthenticated]
-
     def put(self, request, id):
 
         data = request.data
@@ -150,7 +146,6 @@ class UpdateBreeding(APIView):
 class DeleteBreeding(APIView):
 
     permission_classes = [IsAuthenticated]
-
     def delete(self, request, id):
 
         try:

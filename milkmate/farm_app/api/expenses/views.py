@@ -8,7 +8,7 @@ from .serializers import ExpenseCategorySerializer, ExpenseSerializer
 
 # add expense category
 class AddExpenseCategory(APIView):
-
+    
     permission_classes = [IsAuthenticated]
 
     def post(self, request):
@@ -77,7 +77,7 @@ class GetExpenseCategory(APIView):
             
 # Add Expense category wise
 class AddExpense(APIView):
-
+    permission_classes=[IsAuthenticated]
     def post(self, request):
 
         data = request.data

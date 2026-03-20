@@ -9,7 +9,7 @@ from .serializers import MilkSerializer
 
 # add milk record
 class AddMilk(APIView):
-
+    permission_classes=[IsAuthenticated]
     def post(self, request):
 
         data = request.data
@@ -50,6 +50,7 @@ class AddMilk(APIView):
             
 # get all milk record   
 class GetMilk(APIView):
+    permission_classes=[IsAuthenticated]
     def get(self, request):
 
         try:
@@ -80,7 +81,7 @@ class GetMilk(APIView):
     
 # get milk record by id
 class GetMilkRecord(APIView):
-
+    permission_classes=[IsAuthenticated]
     def get(self, request, id):
 
         try:
@@ -111,7 +112,7 @@ class GetMilkRecord(APIView):
     
 # update milk record by id
 class UpdateMilk(APIView):
-
+    permission_classes=[IsAuthenticated]
     def put(self, request, id):
 
         data = request.data
@@ -151,7 +152,7 @@ class UpdateMilk(APIView):
             
 # delet record by id
 class DeleteMilk(APIView):
-
+    permission_classes=[IsAuthenticated]
     def delete(self, request, id):
 
         try:
