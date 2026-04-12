@@ -1,45 +1,45 @@
 from rest_framework.views import APIView
 from rest_framework.response import Response
-
 from rest_framework_simplejwt.tokens import RefreshToken
-from user_app.models import Token
 from user_app.models import User
 
 class Login(APIView):
-    def post(self,request):
-        data=request.data
-        try:
-            mobile=data.get("mobile")
-            password=data.get("password")
-            if not User.objects.filter(mobile=mobile,password=password).exists():
-                return Response({
-                      "status": "fail",
-                       "message": "Invalid mobile or password"
-                })
-            
-            user=User.objects.get(
-                mobile=data["mobile"],
-                password=data["password"]
-            )
-            
-           
-            refresh = RefreshToken.for_user(user)
+    def post(self, request):
 
+        try:
+            mobile = request.data.get("mobile")
+            password = request.data.get("password")
+
+            if not mobile or not password:
+                return Response({
+                    "status": "fail",
+                    "message": "mobile and password required"
+                })
+
+            user = User.objects.filter(username=mobile).first()
+
+            if not user or not user.check_password(password):
+                return Response({
+                    "status": "fail",
+                    "message": "Invalid mobile or password"
+                })
+
+            refresh = RefreshToken.for_user(user)
             access_token = str(refresh.access_token)
-            
-            Token.objects.create(
-                user=user,
-                token=access_token,
-                is_active=True
-            )
+
             return Response({
-                 "status": "success",
-                "user_id": user.id,
+                "status": "success",
+                "message": "Login successful",
                 "token": access_token,
-                "refresh": str(refresh)
+                "data": {
+                    "user_id": user.id,
+                    "name": user.first_name
+                }
             })
+
         except Exception as e:
+
             return Response({
-        "status": "error",
-        "message": str(e)
-    })
+                "status": "error",
+                "message": "Internal server error"
+            })
